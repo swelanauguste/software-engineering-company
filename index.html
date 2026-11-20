@@ -778,10 +778,59 @@
                 transition-duration: .01ms !important;
             }
         }
+
+        .skip-link { position: fixed; top: 8px; left: 8px; z-index: 30; padding: 12px 20px; background: var(--white); color: var(--ink); transform: translateY(-160%); }
+        .skip-link:focus { transform: translateY(0); }
+        .solutions-section { background: #edf3ee; }
+        .example-card { padding: 30px; border: 1px solid #d5e2d8; border-radius: 18px; background: var(--white); }
+        .example-label { display: block; margin-bottom: 20px; color: var(--green); font-size: .875rem; font-weight: 700; }
+        .example-card h3 { font-size: 1.35rem; letter-spacing: -.035em; }
+        .example-card p { color: #52615b; font-size: 1rem; }
+        .example-card .example-outcome { margin-bottom: 0; padding-top: 18px; border-top: 1px solid var(--line); }
+        .section-action { margin-top: 32px; text-align: center; }
+        .process-section { border-top: 1px solid var(--line); }
+        .process-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+        .process-grid li { counter-increment: step; }
+        .process-grid li::before { content: "Step " counter(step); display: block; margin-bottom: 18px; padding-top: 18px; border-top: 2px solid var(--green); color: var(--green); font-weight: 700; font-size: .875rem; }
+        .process-grid h3 { font-size: 1.15rem; }
+        .process-grid p { color: var(--muted); margin-bottom: 0; }
+        .faq-section { padding-bottom: 0; }
+        .faq-list { max-width: 800px; margin: auto; }
+        .faq-list details { border-bottom: 1px solid #d6ded7; padding: 20px 0; }
+        .faq-list summary { cursor: pointer; font-family: var(--heading); font-size: 1.05rem; font-weight: 700; padding-right: 12px; }
+        .faq-list details p { margin: 16px 0 0; color: #52615b; }
+        .contact-panel { display: grid; grid-template-columns: .9fr 1.1fr; align-items: start; }
+        .contact-actions { margin-top: 26px; overflow-wrap: anywhere; }
+        .contact-actions a:not(.button) { text-decoration: underline; text-underline-offset: 4px; }
+        .enquiry-form { min-width: 0; }
+        .enquiry-form h3 { font-size: 1.25rem; margin-bottom: 22px; }
+        .form-field { margin-bottom: 18px; }
+        .form-field label { display: block; font-size: .95rem; font-weight: 700; margin-bottom: 7px; }
+        .form-field label span { color: #c2d0cb; font-weight: 400; font-size: .875rem; }
+        .form-field input, .form-field textarea { display: block; width: 100%; padding: 12px 14px; border: 1px solid #9cb3a9; border-radius: 9px; background: #fff; color: var(--ink); font: inherit; line-height: 1.5; }
+        .form-field textarea { resize: vertical; min-height: 145px; }
+        .field-help, .form-note { color: #c2d0cb; font-size: .875rem; line-height: 1.55; margin: 9px 0 0; }
+        .form-note { margin-bottom: 20px; }
+        .enquiry-form .button { border: 0; background: #a9dfbf; color: #15362c; font-family: inherit; cursor: pointer; }
+        .enquiry-form .button:hover { background: #fff; }
+        :is(input, textarea, button, summary):focus-visible { outline: 3px solid #78b49a; outline-offset: 4px; }
+        @media (max-width: 900px) {
+            .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .example-grid { grid-template-columns: 1fr; }
+            .contact-panel { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .nav-links { flex-wrap: wrap; }
+            .process-grid { grid-template-columns: 1fr; gap: 24px; }
+            .contact-panel { display: grid; }
+            .example-card { padding: 24px; }
+            .footer-links { flex-wrap: wrap; gap: 12px 20px; }
+        }
     </style>
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
         <div class="container header-inner">
             <a class="brand" href="#home" aria-label="kingship home">
@@ -790,27 +839,26 @@
             </a>
             <nav class="nav-links" aria-label="Main navigation">
                 <a href="#services">Services</a>
-                <a href="#ai">AI</a>
+                <a href="#solutions">Solutions</a>
                 <a href="#about">About</a>
                 <a href="#contact">Contact</a>
-                <a class="nav-cta" href="mailto:kingship.lc@gmail.com">Let’s talk <span aria-hidden="true">↗</span></a>
+                <a class="nav-cta" href="#contact">Let’s talk</a>
             </nav>
         </div>
     </header>
 
-    <main>
+    <main id="main-content">
         <section class="container hero" id="home" aria-labelledby="hero-title">
             <div class="hero-content">
                 <p class="eyebrow">Software that moves business forward</p>
-                <h1 id="hero-title">Make your next idea <span>work smarter.</span></h1>
+                <h1 id="hero-title">Custom software. Practical AI. <span>Simpler business workflows.</span></h1>
                 <p class="hero-copy">
-                    kingship turns business challenges into practical software.
-                    We combine Python development, AI-assisted engineering and
-                    ongoing support to help you simplify everyday work and build
-                    tools around your business.
+                    Spend less time on repetitive tasks and disconnected systems.
+                    kingship builds Python applications, connects your existing tools
+                    and explores AI automation around the way your business works.
                 </p>
                 <div class="button-row">
-                    <a class="button" href="mailto:kingship.lc@gmail.com">Tell us about your project <span aria-hidden="true">↗</span></a>
+                    <a class="button" href="#contact">Tell us about your project</a>
                     <a class="button button-secondary" href="#services">Explore our services</a>
                 </div>
             </div>
@@ -844,68 +892,78 @@
             </div>
             <div class="services-grid">
                 <article class="service-card">
-                    <img src="./images/consulting.jpg" alt="Professionals collaborating on a technology project" width="640" height="960" loading="lazy">
+                    <img src="./images/development.jpg" alt="Code on a computer screen" width="640" height="960" loading="lazy">
                     <div class="service-content">
-                        <h3>Consultation services</h3>
-                        <p>Get a clearer path from business challenge to software solution, with practical guidance at every step.</p>
+                        <h3>Custom software &amp; Python development</h3>
+                        <p>Turn a spreadsheet, manual process or business idea into an application built around your needs.</p>
                     </div>
                 </article>
                 <article class="service-card">
-                    <img src="./images/development.jpg" alt="Code on a computer screen during software development" width="640" height="960" loading="lazy">
+                    <img src="./images/integration.jpg" alt="Connected digital systems" width="640" height="960" loading="lazy">
                     <div class="service-content">
-                        <h3>Python development</h3>
-                        <p>Build custom applications and tools designed around the way your business actually works.</p>
+                        <h3>Automation &amp; system integration</h3>
+                        <p>Connect the tools you already use and reduce repetitive data entry, reporting and handoffs.</p>
                     </div>
                 </article>
                 <article class="service-card">
-                    <img src="./images/integration.jpg" alt="Digital technology used to connect software systems" width="640" height="960" loading="lazy">
+                    <img src="./images/consulting.jpg" alt="People discussing a technology project" width="640" height="960" loading="lazy">
                     <div class="service-content">
-                        <h3>System integration</h3>
-                        <p>Connect your software and simplify workflows so your tools work better together.</p>
+                        <h3>Consultation &amp; project planning</h3>
+                        <p>Work through your requirements, assess options and define a practical scope before development begins.</p>
                     </div>
                 </article>
                 <article class="service-card">
-                    <img src="./images/quality.jpg" alt="Software professional focused on reviewing digital work" width="640" height="960" loading="lazy">
+                    <img src="./images/quality.jpg" alt="Software being reviewed" width="640" height="960" loading="lazy">
                     <div class="service-content">
-                        <h3>Quality assurance</h3>
-                        <p>Test and refine your software to help deliver a more reliable experience for your users.</p>
+                        <h3>Testing, maintenance &amp; support</h3>
+                        <p>Improve existing software with quality checks, fixes and ongoing technical support agreed for your project.</p>
                     </div>
                 </article>
                 <article class="service-card">
-                    <img src="./images/maintenance.jpg" alt="Laptop used for ongoing software maintenance" width="640" height="960" loading="lazy">
+                    <img src="./images/training.jpg" alt="A team learning together" width="640" height="960" loading="lazy">
                     <div class="service-content">
-                        <h3>Maintenance</h3>
-                        <p>Keep existing software useful with updates, improvements and thoughtful ongoing care.</p>
+                        <h3>Team training</h3>
+                        <p>Help your team understand new tools and use them confidently in their everyday work.</p>
                     </div>
                 </article>
                 <article class="service-card">
-                    <img src="./images/training.jpg" alt="Technology team learning and working together" width="640" height="960" loading="lazy">
+                    <img src="./images/maintenance.jpg" alt="Technology equipment on a desk" width="640" height="960" loading="lazy">
                     <div class="service-content">
-                        <h3>Training</h3>
-                        <p>Give your team the knowledge and confidence to get more from the tools they use.</p>
+                        <h3>Technology sourcing</h3>
+                        <p>Get guidance on software, products and equipment suited to your business needs.</p>
                     </div>
                 </article>
-                <article class="service-card">
-                    <img src="./images/support.jpg" alt="Technical support professional working at a computer" width="640" height="960" loading="lazy">
-                    <div class="service-content">
-                        <h3>Technical support</h3>
-                        <p>Get help navigating technical issues and keeping your day-to-day operations on track.</p>
-                    </div>
-                </article>
-                <article class="service-card">
-                    <img src="./images/custom.jpg" alt="Custom software being developed for a specific need" width="640" height="960" loading="lazy">
-                    <div class="service-content">
-                        <h3>Custom solutions</h3>
-                        <p>When off-the-shelf tools fall short, create a solution shaped around your specific needs.</p>
-                    </div>
-                </article>
-                <article class="service-card">
-                    <img src="./images/maintenance.jpg" alt="Technology equipment for everyday business use" width="640" height="960" loading="lazy">
-                    <div class="service-content">
-                        <h3>Supplying</h3>
-                        <p>Source technology products and equipment suited to your business needs, with guidance on choosing the right tools.</p>
-                    </div>
-                </article>
+            </div>
+        </section>
+
+        <section class="solutions-section" id="solutions" aria-labelledby="solutions-title">
+            <div class="container section">
+                <div class="section-heading">
+                    <p class="eyebrow">What could we build together?</p>
+                    <h2 id="solutions-title">Start with a problem you know.</h2>
+                    <p>These illustrative use cases show how our services could help. They are examples to discuss, rather than completed client projects.</p>
+                </div>
+                <div class="services-grid example-grid">
+                    <article class="example-card">
+                        <span class="example-label">Reporting &amp; visibility</span>
+                        <h3>Bring business data into one view</h3>
+                        <p>When reports live in separate spreadsheets, a custom dashboard could bring the information together.</p>
+                        <p class="example-outcome"><strong>Possible scope:</strong> data imports, useful summaries and exportable reports.</p>
+                    </article>
+                    <article class="example-card">
+                        <span class="example-label">Documents &amp; admin</span>
+                        <h3>Reduce repetitive document entry</h3>
+                        <p>When staff copy details from documents by hand, an extraction workflow could prepare the information for review.</p>
+                        <p class="example-outcome"><strong>Possible scope:</strong> document uploads, suggested fields and a human approval step.</p>
+                    </article>
+                    <article class="example-card">
+                        <span class="example-label">Connected workflows</span>
+                        <h3>Keep enquiries and follow-ups organized</h3>
+                        <p>When requests arrive in different places, a shared tracker could help your team see what needs attention.</p>
+                        <p class="example-outcome"><strong>Possible scope:</strong> enquiry capture, status tracking and reminders.</p>
+                    </article>
+                </div>
+                <div class="section-action"><a class="button button-secondary" href="#contact">Discuss a similar challenge</a></div>
             </div>
         </section>
 
@@ -937,7 +995,23 @@
             </div>
             <p class="ai-approach"><strong>AI-assisted. Human-reviewed.</strong> We use AI to support planning, coding and testing, with human review of the work we deliver. For your project, we agree on data access, review steps and a small pilot to assess whether AI is useful.</p>
             <div class="button-row" style="justify-content: center; margin-top: 24px;">
-                <a class="button" href="mailto:kingship.lc@gmail.com?subject=Explore%20AI%20for%20my%20business">Explore AI for your business</a>
+                <a class="button" href="#contact">Explore AI for your business</a>
+            </div>
+        </section>
+
+        <section class="process-section" id="process" aria-labelledby="process-title">
+            <div class="container section">
+                <div class="section-heading">
+                    <p class="eyebrow">How we work</p>
+                    <h2 id="process-title">A clear path from conversation to delivery.</h2>
+                    <p>Start with your goals. Define the work together, then review progress as the solution takes shape.</p>
+                </div>
+                <ol class="process-grid">
+                    <li><h3>Understand your needs</h3><p>Tell us about your current workflow, the problem and the outcome you want.</p></li>
+                    <li><h3>Agree on a plan</h3><p>Review the proposed scope, deliverables, budget and timeline before work begins.</p></li>
+                    <li><h3>Build &amp; review</h3><p>Develop and test the solution, with opportunities to review progress and give feedback.</p></li>
+                    <li><h3>Launch &amp; hand over</h3><p>Prepare for launch, explain how the solution works and agree on any ongoing support.</p></li>
+                </ol>
             </div>
         </section>
 
@@ -949,21 +1023,45 @@
                         width="640" height="425" loading="lazy">
                 </div>
                 <div class="about-copy">
-                    <p class="eyebrow">A thoughtful technology partner</p>
-                    <h2 id="about-title">Good software starts with understanding your business.</h2>
-                    <p>
-                        At kingship, we believe technology should solve real
-                        problems—not add new ones. We take time to understand
-                        your goals, then bring together the right development,
-                        integration and support to help you get there.
-                    </p>
+                    <p class="eyebrow">Meet the founder</p>
+                    <h2 id="about-title">Practical experience. Personal commitment.</h2>
+                    <h3>Swelan R. Auguste</h3>
+                    <p><strong>Founder &amp; Technical Lead</strong><br>Castries, Saint Lucia</p>
+                    <p>I founded kingship in 2019 to build practical digital solutions
+                        for business and operational needs. I bring more than 10 years
+                        of ICT experience across public-sector and enterprise environments,
+                        spanning software development, infrastructure, systems reliability
+                        and user support.</p>
+                    <p>My work combines Python and Django development with hands-on
+                        experience supporting the systems people depend on every day.
+                        I bring that perspective to planning, building, documenting
+                        and supporting solutions around your workflow.</p>
                     <ul class="about-list">
-                        <li>Solutions shaped around your goals and workflows</li>
-                        <li>Python-focused engineering for practical results</li>
-                        <li>A partner for planning, building and what comes next</li>
+                        <li>Python development, web applications and system integration</li>
+                        <li>Infrastructure support, reliability and service continuity</li>
+                        <li>Clear documentation, user training and ongoing support</li>
                     </ul>
-                    <a class="button" href="mailto:kingship.lc@gmail.com">Start a conversation <span aria-hidden="true">↗</span></a>
+                    <div class="button-row">
+                        <a class="button" href="#contact">Start a conversation</a>
+                        <a class="button button-secondary" href="https://www.linkedin.com/in/swelan-auguste-92700522a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a class="button button-secondary" href="https://github.com/swelanauguste" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
                 </div>
+            </div>
+        </section>
+
+        <section class="container section faq-section" id="faq" aria-labelledby="faq-title">
+            <div class="section-heading">
+                <p class="eyebrow">Before we get started</p>
+                <h2 id="faq-title">A few common questions.</h2>
+            </div>
+            <div class="faq-list">
+                <details><summary>How much does a project cost?</summary><p>Pricing depends on the scope, integrations and support you need. Tell us about your project so we can discuss requirements and prepare a proposal.</p></details>
+                <details><summary>How long does development take?</summary><p>The timeline depends on complexity and the information or access needed. We discuss milestones and delivery expectations as part of the project plan.</p></details>
+                <details><summary>Can you improve software we already use?</summary><p>Yes. We can discuss maintenance, improvements and integrations for existing software. We first need to understand the system, available access and any technical constraints.</p></details>
+                <details><summary>Does my project need AI?</summary><p>That depends on the task. We assess whether AI is useful for your workflow; a conventional application or straightforward automation may be enough. For AI work, we discuss data access, human review and a small pilot.</p></details>
+                <details><summary>What happens after launch?</summary><p>Maintenance, training and technical support are available as services. The coverage, costs and response expectations should be agreed in your project or support proposal.</p></details>
+                <details><summary>Who owns the code and project data?</summary><p>Ownership, source-code handover, data handling and any third-party licences should be set out in your project agreement before work begins. Raise any specific requirements during planning.</p></details>
             </div>
         </section>
 
@@ -971,13 +1069,34 @@
             <div class="contact-panel">
                 <div class="contact-copy">
                     <p class="eyebrow">Let’s build something useful</p>
-                    <h2 id="contact-title">Have a project in mind?</h2>
-                    <p>Tell us what you’re working on. We’d be glad to hear about your goals and explore how kingship can help.</p>
+                    <h2 id="contact-title">What would you like to make easier?</h2>
+                    <p>Tell us about your goals, what you use today and where you need help. An early idea is enough to start the conversation.</p>
+                    <div class="contact-actions">
+                        <a href="mailto:kingship.lc@gmail.com">kingship.lc@gmail.com</a>
+                        <a href="tel:+17584893909">Call +1 (758) 489-3909</a>
+                    </div>
                 </div>
-                <div class="contact-actions">
-                    <a class="button" href="mailto:kingship.lc@gmail.com">Email kingship <span aria-hidden="true">↗</span></a>
-                    <a href="tel:+17584893909">Call us: +1 (758) 489-3909</a>
-                </div>
+                <form class="enquiry-form" action="https://formsubmit.co/kingship.lc@gmail.com" method="POST" aria-labelledby="enquiry-title">
+                    <h3 id="enquiry-title">Tell us about your project</h3>
+                    <input type="hidden" name="_subject" value="New project enquiry — kingship">
+                    <input type="hidden" name="_template" value="table">
+                    <div class="form-field">
+                        <label for="enquiry-name">Name <span>(required)</span></label>
+                        <input id="enquiry-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="enquiry-email">Email <span>(required)</span></label>
+                        <input id="enquiry-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="enquiry-description">Project description <span>(required)</span></label>
+                        <textarea id="enquiry-description" name="message" rows="5" maxlength="5000" aria-describedby="description-help" required></textarea>
+                        <p class="field-help" id="description-help">What would you like to build or improve? Include a timeline or budget if you have one.</p>
+                    </div>
+                    <p class="form-note" id="form-privacy">Your details are sent through <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a> to kingship to respond to your enquiry. Please leave out passwords, confidential documents and sensitive personal information.</p>
+                    <button class="button" type="submit" aria-describedby="form-privacy form-next">Send enquiry</button>
+                    <p class="field-help" id="form-next">Continue to FormSubmit to complete verification and see your submission status. If you have trouble, email us directly.</p>
+                </form>
             </div>
         </section>
     </main>
@@ -987,7 +1106,8 @@
             <p>© <span id="copyright-year">2026</span> kingship. Software built with purpose.</p>
             <div class="footer-links">
                 <a href="mailto:kingship.lc@gmail.com">kingship.lc@gmail.com</a>
-                <a href="#home">Back to top ↑</a>
+                <a href="#faq">FAQs</a>
+                <a href="#home">Back to top</a>
             </div>
         </div>
     </footer>
