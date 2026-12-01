@@ -23,6 +23,8 @@ FormSubmit documentation: https://formsubmit.co/
 
 ## Content to complete
 
+The Completed projects section links to Invoices and Driving Theory, supplied by the owner as completed work. Descriptions are intentionally brief because the linked applications could not be inspected during this update.
+
 The Solutions section contains explicitly labeled illustrative use cases, not client case studies. Replace or supplement them with approved real project descriptions, screenshots and substantiated results when available. The About section introduces founder and technical lead Swelan R. Auguste using the supplied professional biography, with LinkedIn and GitHub links. A real founder photo can be added when provided; the current image depicts software code. Education entries with unconfirmed completion status have been omitted. No client endorsements, results, credentials, response times or project prices have been invented.
 
 ## Publishing

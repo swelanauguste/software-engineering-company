@@ -781,6 +781,7 @@
 
         .skip-link { position: fixed; top: 8px; left: 8px; z-index: 30; padding: 12px 20px; background: var(--white); color: var(--ink); transform: translateY(-160%); }
         .skip-link:focus { transform: translateY(0); }
+        .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .solutions-section { background: #edf3ee; }
         .example-card { padding: 30px; border: 1px solid #d5e2d8; border-radius: 18px; background: var(--white); }
         .example-label { display: block; margin-bottom: 20px; color: var(--green); font-size: .875rem; font-weight: 700; }
@@ -816,7 +817,7 @@
         :is(input, textarea, button, summary):focus-visible { outline: 3px solid #78b49a; outline-offset: 4px; }
         @media (max-width: 900px) {
             .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .example-grid { grid-template-columns: 1fr; }
+            .example-grid, .projects-grid { grid-template-columns: 1fr; }
             .contact-panel { grid-template-columns: 1fr; }
         }
         @media (max-width: 640px) {
@@ -839,6 +840,7 @@
             </a>
             <nav class="nav-links" aria-label="Main navigation">
                 <a href="#services">Services</a>
+                <a href="#projects">Projects</a>
                 <a href="#solutions">Solutions</a>
                 <a href="#about">About</a>
                 <a href="#contact">Contact</a>
@@ -932,6 +934,28 @@
                         <h3>Technology sourcing</h3>
                         <p>Get guidance on software, products and equipment suited to your business needs.</p>
                     </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="container section" id="projects" aria-labelledby="projects-title">
+            <div class="section-heading">
+                <p class="eyebrow">Completed projects</p>
+                <h2 id="projects-title">Explore our work.</h2>
+                <p>Two kingship web projects, from business tools to learning resources.</p>
+            </div>
+            <div class="services-grid projects-grid">
+                <article class="example-card">
+                    <span class="example-label">Business tools</span>
+                    <h3>Invoices</h3>
+                    <p>A web application focused on invoicing.</p>
+                    <a class="button button-secondary" href="https://invoices.kingship.info/">Visit Invoices</a>
+                </article>
+                <article class="example-card">
+                    <span class="example-label">Learning resources</span>
+                    <h3>Driving Theory</h3>
+                    <p>A web application focused on driving theory.</p>
+                    <a class="button button-secondary" href="https://driving-theory.kingship.info/">Visit Driving Theory</a>
                 </article>
             </div>
         </section>
