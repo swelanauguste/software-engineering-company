@@ -6,6 +6,14 @@ Static HTML/CSS website for https://kingship.info/, served from this repository.
 
 Run `python3 -m http.server 8000` from the repository and visit http://localhost:8000.
 
+## Kingship Analytics
+
+The optional script in `analytics.js` loads the Kingship tracker on https://kingship.info and https://www.kingship.info only. Local previews send no analytics. In [Kingship Analytics](https://analytics.kingship.info/), check that each origin serving the site is registered and active under Websites. No API key is needed.
+
+The tracker counts page loads and respects Do Not Track and Global Privacy Control. Custom events include `invoices_click`, `driving_theory_click`, `contact_click` (links to the contact section), `email_click`, `phone_click` and `enquiry_attempt`. The last event records a validated submission attempt without field values. FormSubmit handles delivery separately.
+
+After publishing, open the site and select a project link. Check for successful requests to `https://analytics.kingship.info/collect/` and confirm the page view and click in the dashboard.
+
 ## Enquiry form setup
 
 The contact form posts to FormSubmit and is configured to deliver enquiries to `kingship.lc@gmail.com`. All three visible fields are required. FormSubmit provides its verification and submission-status pages; email and telephone links remain available if submission fails.

@@ -22,6 +22,7 @@
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <title>kingship | Python Development &amp; AI Solutions</title>
+    <script defer src="./analytics.js"></script>
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
@@ -843,8 +844,8 @@
                 <a href="#projects">Projects</a>
                 <a href="#solutions">Solutions</a>
                 <a href="#about">About</a>
-                <a href="#contact">Contact</a>
-                <a class="nav-cta" href="#contact">Let’s talk</a>
+                <a data-kingship-event="contact_click" href="#contact">Contact</a>
+                <a class="nav-cta" data-kingship-event="contact_click" href="#contact">Let’s talk</a>
             </nav>
         </div>
     </header>
@@ -860,7 +861,7 @@
                     and explores AI automation around the way your business works.
                 </p>
                 <div class="button-row">
-                    <a class="button" href="#contact">Tell us about your project</a>
+                    <a class="button" data-kingship-event="contact_click" href="#contact">Tell us about your project</a>
                     <a class="button button-secondary" href="#services">Explore our services</a>
                 </div>
             </div>
@@ -949,13 +950,13 @@
                     <span class="example-label">Business tools</span>
                     <h3>Invoices</h3>
                     <p>A web application focused on invoicing.</p>
-                    <a class="button button-secondary" href="https://invoices.kingship.info/">Visit Invoices</a>
+                    <a class="button button-secondary" data-kingship-event="invoices_click" href="https://invoices.kingship.info/">Visit Invoices</a>
                 </article>
                 <article class="example-card">
                     <span class="example-label">Learning resources</span>
                     <h3>Driving Theory</h3>
                     <p>A web application focused on driving theory.</p>
-                    <a class="button button-secondary" href="https://driving-theory.kingship.info/">Visit Driving Theory</a>
+                    <a class="button button-secondary" data-kingship-event="driving_theory_click" href="https://driving-theory.kingship.info/">Visit Driving Theory</a>
                 </article>
             </div>
         </section>
@@ -987,7 +988,7 @@
                         <p class="example-outcome"><strong>Possible scope:</strong> enquiry capture, status tracking and reminders.</p>
                     </article>
                 </div>
-                <div class="section-action"><a class="button button-secondary" href="#contact">Discuss a similar challenge</a></div>
+                <div class="section-action"><a class="button button-secondary" data-kingship-event="contact_click" href="#contact">Discuss a similar challenge</a></div>
             </div>
         </section>
 
@@ -1019,7 +1020,7 @@
             </div>
             <p class="ai-approach"><strong>AI-assisted. Human-reviewed.</strong> We use AI to support planning, coding and testing, with human review of the work we deliver. For your project, we agree on data access, review steps and a small pilot to assess whether AI is useful.</p>
             <div class="button-row" style="justify-content: center; margin-top: 24px;">
-                <a class="button" href="#contact">Explore AI for your business</a>
+                <a class="button" data-kingship-event="contact_click" href="#contact">Explore AI for your business</a>
             </div>
         </section>
 
@@ -1067,7 +1068,7 @@
                         <li>Clear documentation, user training and ongoing support</li>
                     </ul>
                     <div class="button-row">
-                        <a class="button" href="#contact">Start a conversation</a>
+                        <a class="button" data-kingship-event="contact_click" href="#contact">Start a conversation</a>
                         <a class="button button-secondary" href="https://www.linkedin.com/in/swelan-auguste-92700522a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                         <a class="button button-secondary" href="https://github.com/swelanauguste" target="_blank" rel="noopener noreferrer">GitHub</a>
                     </div>
@@ -1097,8 +1098,8 @@
                     <h2 id="contact-title">What would you like to make easier?</h2>
                     <p>Tell us about your goals, what you use today and where you need help. An early idea is enough to start the conversation.</p>
                     <div class="contact-actions">
-                        <a href="mailto:kingship.lc@gmail.com">kingship.lc@gmail.com</a>
-                        <a href="tel:+17584893909">Call +1 (758) 489-3909</a>
+                        <a data-kingship-event="email_click" href="mailto:kingship.lc@gmail.com">kingship.lc@gmail.com</a>
+                        <a data-kingship-event="phone_click" href="tel:+17584893909">Call +1 (758) 489-3909</a>
                     </div>
                 </div>
                 <form class="enquiry-form" action="https://formsubmit.co/kingship.lc@gmail.com" method="POST" aria-labelledby="enquiry-title">
@@ -1130,7 +1131,7 @@
         <div class="container footer-inner">
             <p>© <span id="copyright-year">2026</span> kingship. Software built with purpose.</p>
             <div class="footer-links">
-                <a href="mailto:kingship.lc@gmail.com">kingship.lc@gmail.com</a>
+                <a data-kingship-event="email_click" href="mailto:kingship.lc@gmail.com">kingship.lc@gmail.com</a>
                 <a href="#faq">FAQs</a>
                 <a href="#home">Back to top</a>
             </div>
